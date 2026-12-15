@@ -39,7 +39,7 @@ jobs:
           fi
 
   build-feed:
-    if: github.event_name != 'pull_request' && github.actor != 'github-actions[bot]'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -101,7 +101,7 @@ jobs:
 
           gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest" --notes "Latest preset pack"
 
-          EXISTING_ASSET="$(gh release view latest --json assets --jq ".assets[] | select(.name == \"$ASSET\") | \"\(.size) \(.digest // \"\")\"" || true)"
+          EXISTING_ASSET="$(gh release view latest --json assets --jq ".assets[] | select(.name == \"$ASSET\") | \"\(.size) \(.digest // \"\")\"")"
           if [ -n "$EXISTING_ASSET" ]; then
             EX_SIZE="$(echo "$EXISTING_ASSET" | awk '{print $1}')"
             EX_DIGEST="$(echo "$EXISTING_ASSET" | awk '{print $2}')"
@@ -111,7 +111,7 @@ jobs:
             fi
             if [ -z "$EX_DIGEST" ]; then
               TMP_CHK="$(mktemp)"
-              gh release download latest -p "$ASSET" -O "$TMP_CHK"
+              gh release download latest -p "$ASSET" -O "$TMP_CHK" --clobber
               EX_DIGEST="sha256:$(sha256sum "$TMP_CHK" | awk '{print $1}')"
               rm -f "$TMP_CHK"
             fi
@@ -122,12 +122,16 @@ jobs:
             echo "Verified existing immutable asset $ASSET matches SHA-256."
           else
             UPLOADED=0
+            ATTEMPT=0
             for delay in 5 15 45; do
+              ATTEMPT=$((ATTEMPT + 1))
               if gh release upload latest "$ASSET"; then
                 UPLOADED=1
                 break
               fi
-              sleep "$delay"
+              if [ "$ATTEMPT" -lt 3 ]; then
+                sleep "$delay"
+              fi
             done
             if [ "$UPLOADED" -ne 1 ]; then
               echo "ERROR: Failed to upload immutable asset $ASSET after 3 attempts" >&2
@@ -148,19 +152,25 @@ jobs:
 
           # Step 6: Update floating release zip only after branch-freshness check
           NEED_FLOAT=1
-          EX_FLOAT="$(gh release view latest --json assets --jq ".assets[] | select(.name == \"$ZIP_NAME\") | (.digest // \"\")" || true)"
-          if [ -z "$EX_FLOAT" ] && gh release view latest --json assets --jq ".assets[] | select(.name == \"$ZIP_NAME\") | .name" | grep -qx "$ZIP_NAME"; then
-            TMP_FLT="$(mktemp)"
-            gh release download latest -p "$ZIP_NAME" -O "$TMP_FLT"
-            EX_FLOAT="sha256:$(sha256sum "$TMP_FLT" | awk '{print $1}')"
-            rm -f "$TMP_FLT"
+          EX_FLOAT_NAME="$(gh release view latest --json assets --jq ".assets[] | select(.name == \"$ZIP_NAME\") | .name")"
+          EX_FLOAT=""
+          if [ -n "$EX_FLOAT_NAME" ]; then
+            EX_FLOAT="$(gh release view latest --json assets --jq ".assets[] | select(.name == \"$ZIP_NAME\") | (.digest // \"\")")"
+            if [ -z "$EX_FLOAT" ]; then
+              TMP_FLT="$(mktemp)"
+              gh release download latest -p "$ZIP_NAME" -O "$TMP_FLT" --clobber
+              EX_FLOAT="sha256:$(sha256sum "$TMP_FLT" | awk '{print $1}')"
+              rm -f "$TMP_FLT"
+            fi
           fi
           if [ "$EX_FLOAT" = "sha256:${ZIP_SHA256}" ]; then
             NEED_FLOAT=0
           fi
           if [ "$NEED_FLOAT" -eq 1 ]; then
             FLOAT_UPLOADED=0
+            ATTEMPT=0
             for delay in 5 15 45; do
+              ATTEMPT=$((ATTEMPT + 1))
               git fetch origin +refs/heads/main:refs/remotes/origin/main
               HEAD_SHA="$(git rev-parse HEAD)"
               REMOTE_SHA="$(git rev-parse origin/main)"
@@ -176,7 +186,9 @@ jobs:
                 FLOAT_UPLOADED=1
                 break
               fi
-              sleep "$delay"
+              if [ "$ATTEMPT" -lt 3 ]; then
+                sleep "$delay"
+              fi
             done
             if [ "$FLOAT_UPLOADED" -ne 1 ]; then
               echo "ERROR: Failed to upload floating asset $ZIP_NAME after 3 attempts" >&2
