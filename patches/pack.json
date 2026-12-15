@@ -1,0 +1,28 @@
+{
+  "format": "oscillato-pack",
+  "format_version": 1,
+  "id": "5defaaff-bc73-4816-aab4-8435fee5f5f4",
+  "version": 1,
+  "name": "Analog Dessert Presets",
+  "description": "Official Oscillato preset library from Analog Dessert.",
+  "publisher": {
+    "name": "Analog Dessert",
+    "website": "https://analogdessert.com"
+  },
+  "license": {
+    "id": "personal-no-resale",
+    "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+  },
+  "banks": [
+    {
+      "id": "keys",
+      "name": "Keys",
+      "description": "Analog brass, polysynth keys, and punchy chord patches."
+    },
+    {
+      "id": "pads",
+      "name": "Pads",
+      "description": "Lush analog pads, tape textures, and warm evolving layers."
+    }
+  ]
+}

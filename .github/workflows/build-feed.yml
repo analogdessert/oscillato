@@ -1,0 +1,161 @@
+name: Build Preset Feed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'patches/pack.json'
+      - 'patches/presets/**'
+      - 'patches/LICENSE'
+      - 'patches/tools/build_feed.py'
+  pull_request:
+    paths:
+      - 'patches/**'
+  workflow_dispatch:
+
+concurrency:
+  group: build-feed
+  cancel-in-progress: false
+
+jobs:
+  check-pack:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Check pack
+        run: |
+          set -euo pipefail
+          OFFICIAL_ID="$(python3 -I patches/tools/build_feed.py --print-official-repo-id)"
+          if [ "${{ github.repository }}" = "analogdessert/oscillato" ]; then
+            python3 -I patches/tools/build_feed.py check-pack patches --preserve-existing-id --require-repo-id "$OFFICIAL_ID"
+          else
+            python3 -I patches/tools/build_feed.py check-pack patches --preserve-existing-id
+          fi
+
+  build-feed:
+    if: github.event_name != 'pull_request' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Build, validate, and publish feed and pack zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          OFFICIAL_ID="$(python3 -I patches/tools/build_feed.py --print-official-repo-id)"
+          REPO_SLUG="${GITHUB_REPOSITORY#*/}"
+
+          # Step 1: First-run template check (non-official repos only)
+          if [ "${GITHUB_REPOSITORY}" != "analogdessert/oscillato" ]; then
+            RUN_NEW_ID=0
+            if [ -f patches/oscillato-presets.json ]; then
+              EXISTING_ID="$(python3 -I -c 'import json; print(json.load(open("patches/oscillato-presets.json"))["repository_id"])')"
+              if [ "$EXISTING_ID" = "$OFFICIAL_ID" ]; then
+                RUN_NEW_ID=1
+              fi
+            elif [ -f patches/pack.json ]; then
+              PACK_ID="$(python3 -I -c 'import json; print(json.load(open("patches/pack.json"))["id"])')"
+              if [ "$PACK_ID" = "$OFFICIAL_ID" ]; then
+                RUN_NEW_ID=1
+              fi
+            fi
+            if [ "$RUN_NEW_ID" -eq 1 ]; then
+              python3 -I patches/tools/build_feed.py new-id patches --name "$REPO_SLUG"
+            fi
+          fi
+
+          # Step 2: Build and validate feed
+          if [ "${GITHUB_REPOSITORY}" = "analogdessert/oscillato" ]; then
+            python3 -I patches/tools/build_feed.py build patches --preserve-existing-id --require-repo-id "$OFFICIAL_ID"
+            ZIP_NAME="analog-dessert-presets.zip"
+            SLUG="analog-dessert-presets"
+          else
+            python3 -I patches/tools/build_feed.py build patches --preserve-existing-id
+            ZIP_NAME="${REPO_SLUG}.zip"
+            SLUG="${REPO_SLUG}"
+          fi
+          python3 -I patches/tools/build_feed.py validate patches
+
+          # Step 3: Build deterministic release pack zip
+          python3 -I patches/tools/build_feed.py pack-zip patches --out "$ZIP_NAME"
+
+          # Step 4: Upload immutable content-addressed archive BEFORE committing feed
+          SEQ="$(python3 -I -c 'import json; print(json.load(open("patches/oscillato-presets.json"))["catalog"]["sequence"])')"
+          ZIP_SHA256="$(sha256sum "$ZIP_NAME" | awk '{print $1}')"
+          ZIP_SIZE="$(stat -c%s "$ZIP_NAME")"
+          ASSET="${SLUG}-seq-${SEQ}-${ZIP_SHA256:0:16}.zip"
+          cp "$ZIP_NAME" "$ASSET"
+
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest" --notes "Latest preset pack"
+
+          EXISTING_ASSET="$(gh release view latest --json assets --jq ".assets[] | select(.name == \"$ASSET\") | \"\(.size) \(.digest // \"\")\"" || true)"
+          if [ -n "$EXISTING_ASSET" ]; then
+            EX_SIZE="$(echo "$EXISTING_ASSET" | awk '{print $1}')"
+            EX_DIGEST="$(echo "$EXISTING_ASSET" | awk '{print $2}')"
+            if [ "$EX_SIZE" != "$ZIP_SIZE" ]; then
+              echo "ERROR: Existing asset $ASSET size mismatch ($EX_SIZE != $ZIP_SIZE)" >&2
+              exit 1
+            fi
+            if [ -n "$EX_DIGEST" ] && [ "$EX_DIGEST" != "sha256:${ZIP_SHA256}" ]; then
+              echo "ERROR: Existing asset $ASSET digest mismatch ($EX_DIGEST != sha256:${ZIP_SHA256})" >&2
+              exit 1
+            fi
+            echo "Verified existing immutable asset $ASSET matches SHA-256."
+          else
+            for delay in 5 15 45; do
+              if gh release upload latest "$ASSET"; then
+                break
+              fi
+              sleep "$delay"
+            done
+          fi
+
+          # Step 5: Commit and push pack.json + generated feed files
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- patches/pack.json patches/oscillato-presets.json patches/catalogs patches/objects patches/.pack-state.json
+          HAD_DIFF=0
+          if ! git diff --cached --quiet; then
+            HAD_DIFF=1
+            git commit -m "chore(feed): build preset feed seq ${SEQ}"
+            git push origin HEAD:main
+          fi
+
+          # Step 6: Update floating release zip only after branch-freshness check
+          NEED_FLOAT=1
+          EX_FLOAT="$(gh release view latest --json assets --jq ".assets[] | select(.name == \"$ZIP_NAME\") | (.digest // \"\")" || true)"
+          if [ "$EX_FLOAT" = "sha256:${ZIP_SHA256}" ]; then
+            NEED_FLOAT=0
+          fi
+          if [ "$NEED_FLOAT" -eq 1 ]; then
+            for delay in 5 15 45; do
+              git fetch origin +refs/heads/main:refs/remotes/origin/main
+              HEAD_SHA="$(git rev-parse HEAD)"
+              REMOTE_SHA="$(git rev-parse origin/main)"
+              if [ "$HEAD_SHA" != "$REMOTE_SHA" ]; then
+                echo "Branch moved ($HEAD_SHA != $REMOTE_SHA); skipping floating asset update."
+                exit 0
+              fi
+              if [ "$HAD_DIFF" -eq 0 ] && [ "$HEAD_SHA" != "$GITHUB_SHA" ]; then
+                echo "Stale checkout ($HEAD_SHA != $GITHUB_SHA); skipping floating asset update."
+                exit 0
+              fi
+              if gh release upload latest "$ZIP_NAME" --clobber; then
+                break
+              fi
+              sleep "$delay"
+            done
+          fi
