@@ -109,18 +109,30 @@ jobs:
               echo "ERROR: Existing asset $ASSET size mismatch ($EX_SIZE != $ZIP_SIZE)" >&2
               exit 1
             fi
-            if [ -n "$EX_DIGEST" ] && [ "$EX_DIGEST" != "sha256:${ZIP_SHA256}" ]; then
+            if [ -z "$EX_DIGEST" ]; then
+              TMP_CHK="$(mktemp)"
+              gh release download latest -p "$ASSET" -O "$TMP_CHK"
+              EX_DIGEST="sha256:$(sha256sum "$TMP_CHK" | awk '{print $1}')"
+              rm -f "$TMP_CHK"
+            fi
+            if [ "$EX_DIGEST" != "sha256:${ZIP_SHA256}" ]; then
               echo "ERROR: Existing asset $ASSET digest mismatch ($EX_DIGEST != sha256:${ZIP_SHA256})" >&2
               exit 1
             fi
             echo "Verified existing immutable asset $ASSET matches SHA-256."
           else
+            UPLOADED=0
             for delay in 5 15 45; do
               if gh release upload latest "$ASSET"; then
+                UPLOADED=1
                 break
               fi
               sleep "$delay"
             done
+            if [ "$UPLOADED" -ne 1 ]; then
+              echo "ERROR: Failed to upload immutable asset $ASSET after 3 attempts" >&2
+              exit 1
+            fi
           fi
 
           # Step 5: Commit and push pack.json + generated feed files
@@ -137,10 +149,17 @@ jobs:
           # Step 6: Update floating release zip only after branch-freshness check
           NEED_FLOAT=1
           EX_FLOAT="$(gh release view latest --json assets --jq ".assets[] | select(.name == \"$ZIP_NAME\") | (.digest // \"\")" || true)"
+          if [ -z "$EX_FLOAT" ] && gh release view latest --json assets --jq ".assets[] | select(.name == \"$ZIP_NAME\") | .name" | grep -qx "$ZIP_NAME"; then
+            TMP_FLT="$(mktemp)"
+            gh release download latest -p "$ZIP_NAME" -O "$TMP_FLT"
+            EX_FLOAT="sha256:$(sha256sum "$TMP_FLT" | awk '{print $1}')"
+            rm -f "$TMP_FLT"
+          fi
           if [ "$EX_FLOAT" = "sha256:${ZIP_SHA256}" ]; then
             NEED_FLOAT=0
           fi
           if [ "$NEED_FLOAT" -eq 1 ]; then
+            FLOAT_UPLOADED=0
             for delay in 5 15 45; do
               git fetch origin +refs/heads/main:refs/remotes/origin/main
               HEAD_SHA="$(git rev-parse HEAD)"
@@ -154,8 +173,13 @@ jobs:
                 exit 0
               fi
               if gh release upload latest "$ZIP_NAME" --clobber; then
+                FLOAT_UPLOADED=1
                 break
               fi
               sleep "$delay"
             done
+            if [ "$FLOAT_UPLOADED" -ne 1 ]; then
+              echo "ERROR: Failed to upload floating asset $ZIP_NAME after 3 attempts" >&2
+              exit 1
+            fi
           fi
