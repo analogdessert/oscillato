@@ -1,5 +1,5 @@
 {
-  "catalog_sha256": "0b47aa82b44c78cc0398f4d79d6ae8bfbf56b2d430f4e51c6fd3dfbb7c5b943a",
-  "last_pack_version": 1,
-  "pack_inputs_sha256": "c066bc73f04ea72279aa75ea84b53ecc01dc590b104cf46bf4e3a6c463b556a1"
+  "catalog_sha256": "d5c516aa83f4ce7a7c93fae0196eb2b63fa5426f72c216c3bd7f68a469df9782",
+  "last_pack_version": 2,
+  "pack_inputs_sha256": "7e35ec5d522f789cec59a998f841c146e18ff7cff6a0b8e6d82255029ee85360"
 }
