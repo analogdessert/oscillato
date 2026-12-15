@@ -4,22 +4,21 @@ The official preset library for **Oscillato** by [Analog Dessert](https://analog
 
 ## Subscribe in Oscillato
 
-Oscillato asks if you want to subscribe to this library the first time you open it.
+Oscillato asks if you want to turn on the official library the first time you open the Preset Browser.
 
-To add it later—or add it on another computer—open **Preset Sources** in Oscillato and paste:
+To add it later—or add it on another computer—open **Manage Libraries** in Oscillato and paste:
 
 ```
-analogdessert/oscillato-patches
+github.com/analogdessert/oscillato/patches
 ```
 
-## Make Your Own Preset Source
+## Share Your Own Presets
 
-You can use this repository as a template to share your own Oscillato presets. No terminal or coding tools are required.
+You can share Oscillato presets as a single `.zip` pack or host a live auto-updating library on GitHub with no terminal or coding tools required:
 
-1. Click **Use this template** at the top of this page and create a new public repository under your GitHub account.
-2. In Oscillato, export your presets as a `.zip` pack.
-3. Unzip the `.zip` file on your computer. You will see `pack.json` and a `presets/` folder.
-4. In your new GitHub repository, click **Add file → Upload files**, drag in `pack.json` and the `presets/` folder, and click **Commit changes**.
-5. Wait a moment for the automatic feed build to finish, then share your repository link (`your-name/your-repo`) with anyone using Oscillato.
+1. In Oscillato's Preset Browser, click **Select**, check the presets you want to share, and click **Export .zip…**.
+2. To share directly, send the `.zip` file to other Oscillato users—they can drag and drop it onto Oscillato's Preset Browser or click **Import Pack…**.
+3. To host a live GitHub library that updates subscribers automatically, create a public GitHub repository with `tools/build_feed.py` and `.github/workflows/build-feed.yml`, unzip your exported pack (`pack.json` + `presets/`), and upload the files via **Add file → Upload files → Commit changes**.
+4. Wait ~20 seconds for the **Build Preset Feed** GitHub Action to finish, then share your repository link (`github.com/your-name/your-repo`) with anyone using Oscillato.
 
-Whenever you upload new or updated presets, the built-in GitHub Action updates your preset feed and downloadable pack `.zip` automatically.
+Whenever you upload new or updated `.oscillato` presets into `presets/`, the built-in GitHub Action updates your preset feed and downloadable pack `.zip` automatically.
