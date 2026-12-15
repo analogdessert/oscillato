@@ -1,0 +1,16 @@
+{
+  "protocol": "oscillato-presets",
+  "protocol_version": 1,
+  "repository_id": "5defaaff-bc73-4816-aab4-8435fee5f5f4",
+  "publisher": {
+    "name": "Analog Dessert",
+    "website": "https://analogdessert.com"
+  },
+  "catalog": {
+    "path": "catalogs/1.json",
+    "sha256": "0b47aa82b44c78cc0398f4d79d6ae8bfbf56b2d430f4e51c6fd3dfbb7c5b943a",
+    "bytes": 5095,
+    "sequence": 1
+  },
+  "signatures": []
+}
