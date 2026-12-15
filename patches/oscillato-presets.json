@@ -7,10 +7,10 @@
     "website": "https://analogdessert.com"
   },
   "catalog": {
-    "path": "catalogs/8.json",
-    "sha256": "0dbc525707cd4709b89cccdb3cf61b316449808dde70bcf35f49c70a01d0aab3",
-    "bytes": 5095,
-    "sequence": 8
+    "path": "catalogs/9.json",
+    "sha256": "7739aaae99d847ea311b832ab7d28eaeb8cc4ca9edea0d385b5bcccbd9239507",
+    "bytes": 6161,
+    "sequence": 9
   },
   "signatures": []
 }

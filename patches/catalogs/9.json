@@ -1,0 +1,211 @@
+{
+  "protocol": "oscillato-presets",
+  "protocol_version": 1,
+  "repository_id": "5defaaff-bc73-4816-aab4-8435fee5f5f4",
+  "catalog_sequence": 9,
+  "published_at": "2026-12-15T19:21:01Z",
+  "publisher": {
+    "name": "Analog Dessert",
+    "website": "https://analogdessert.com"
+  },
+  "banks": [
+    {
+      "id": "keys",
+      "name": "Keys",
+      "description": "Analog brass, polysynth keys, and punchy chord patches."
+    },
+    {
+      "id": "pads",
+      "name": "Pads",
+      "description": "Lush analog pads, tape textures, and warm evolving layers."
+    }
+  ],
+  "patches": [
+    {
+      "id": "07997692-00ea-4d83-9736-a46cd307aa8a",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Obie",
+      "category": "Pad",
+      "tags": [
+        "analog",
+        "stereo",
+        "evolving"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "e1036b97730c4aafe3ecdf1849379e59943ee2860e8d0ba5ce3261813bfac11b",
+            "bytes": 21124
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "53c8d644-35df-4f36-b859-f56430f206cc",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "expressive"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "6477d0195d99f3702b102dc0e03d6ebc23250301185b5aca9c2cca0bf68dd14e",
+            "bytes": 20462
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "711bb7f5-d67b-47fe-816e-6b5df168ab6c",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Live E2E Sync Proof",
+      "category": "Pad",
+      "tags": [
+        "analog",
+        "stereo",
+        "evolving"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "0074c8903e66a302a01032358795394bdbecafc0389d4940bcbbb8fdbb3f7701",
+            "bytes": 21077
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "a41f3726-8ca0-4578-b12a-767f0d606e2a",
+      "bank_ids": [
+        "keys"
+      ],
+      "name": "Jump",
+      "category": "Keys",
+      "tags": [
+        "brassy",
+        "stereo",
+        "analog"
+      ],
+      "notes": "Bright, wide analog brass with fast attack and punchy saws. Use the Cutoff, Punch, and Voice Spread macros to move between soft chords and bold stabs.\n",
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "037eadf2ef1042a846625e4b8a60e578d6147fdf42a944002671032100104b3c",
+            "bytes": 21092
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "d5e3a36c-33c6-46dc-9d77-ee15b551b55f",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Tape Days",
+      "category": "Pad",
+      "tags": [
+        "layered",
+        "performance"
+      ],
+      "notes": "Warm vintage tape pad with gentle drift and stereo movement. Hold open triads or fifths to let the modulation evolve.\n",
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 106
+          },
+          "object": {
+            "sha256": "1541afdd758dc300e0d95247e28e677fb8e89d85c51a20f428e1235535af7ecd",
+            "bytes": 591426
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    }
+  ]
+}
