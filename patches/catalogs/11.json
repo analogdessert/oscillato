@@ -1,0 +1,592 @@
+{
+  "protocol": "oscillato-presets",
+  "protocol_version": 1,
+  "repository_id": "5defaaff-bc73-4816-aab4-8435fee5f5f4",
+  "catalog_sequence": 11,
+  "published_at": "2026-12-16T01:41:04Z",
+  "publisher": {
+    "name": "Analog Dessert",
+    "website": "https://analogdessert.com"
+  },
+  "banks": [
+    {
+      "id": "keys",
+      "name": "Keys",
+      "description": "Analog brass, polysynth keys, and punchy chord patches."
+    },
+    {
+      "id": "pads",
+      "name": "Pads",
+      "description": "Lush analog pads, tape textures, and warm evolving layers."
+    },
+    {
+      "id": "modular",
+      "name": "modular"
+    }
+  ],
+  "patches": [
+    {
+      "id": "07997692-00ea-4d83-9736-a46cd307aa8a",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Obie",
+      "category": "Pad",
+      "tags": [
+        "analog",
+        "stereo",
+        "evolving"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "e1036b97730c4aafe3ecdf1849379e59943ee2860e8d0ba5ce3261813bfac11b",
+            "bytes": 21124
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0a1ed18e-0a64-42f5-8f1a-62a9d164a404",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno Var 5",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "wash"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 118
+          },
+          "object": {
+            "sha256": "7d33609e0410217218631fcee099d5011ca8f2028611aa5be467ae2869f0a4e1",
+            "bytes": 20193
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "0fe3682d-9f30-4c01-bef1-d24d32624933",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno Var 4",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "wash"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 118
+          },
+          "object": {
+            "sha256": "97ee398603e389bb04c2ea63b6941cbcecc5e358947f515d59a15d1d42bf1dd8",
+            "bytes": 20207
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "1364e33c-6e83-4a9b-942c-1786520b402f",
+      "bank_ids": [
+        "modular"
+      ],
+      "name": "Pluck Daddy",
+      "category": "Modular",
+      "tags": [
+        "analog",
+        "modular",
+        "pluck",
+        "strum",
+        "chord",
+        "lead",
+        "progressive",
+        "andromeda"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 114
+          },
+          "object": {
+            "sha256": "2aab3f31e263950eed84ed95611075e1e7373a333a28adb775b30897f3c0035e",
+            "bytes": 132707
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "1e776b13-9e41-4e8e-b58d-0b3e06c62f3c",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno Var 1",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "analog"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 118
+          },
+          "object": {
+            "sha256": "71b5b8be354a7e8ae14f643ae0c6aad35fcc75a89a42129f8f40e7eb8754dcd7",
+            "bytes": 19491
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "48410e50-e7e9-4a7a-9dcd-6ef34685e0e8",
+      "bank_ids": [
+        "modular"
+      ],
+      "name": "Gas Town",
+      "category": "Modular",
+      "tags": [
+        "syncopated",
+        "warm",
+        "one-key",
+        "multi",
+        "modular"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "e718412ed6c6f7aaee15e669af5b2e142a19f3e5b04f6b8df75a5b6b56992845",
+            "bytes": 1234723
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "4a3b7ad6-84f5-47f1-8d35-1d1fc001c1ed",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Obie Cavern II",
+      "category": "Pad",
+      "tags": [
+        "resonant",
+        "stereo",
+        "reverb"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "975c483e09ef0515ac5fc39263cec10fbf049c62e73bf8edb22bd9d928969a17",
+            "bytes": 21736
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "53c8d644-35df-4f36-b859-f56430f206cc",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "expressive"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "6477d0195d99f3702b102dc0e03d6ebc23250301185b5aca9c2cca0bf68dd14e",
+            "bytes": 20462
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "6a836994-d572-4094-aa3a-d38d3315615a",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno Var 7",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "expressive"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 118
+          },
+          "object": {
+            "sha256": "386cd346e8e8b005ed279495feeebd4d9cf9be10c6d4b44a5b500e9b9b306940",
+            "bytes": 20460
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "9ef9f789-1805-4270-8e5a-b09ba585702c",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno Var 6",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "expressive"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 118
+          },
+          "object": {
+            "sha256": "9162009ce2436ea46f0142087a01a0153108066c3edbe3fb4f2fc6999b6c84ac",
+            "bytes": 20544
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "a41f3726-8ca0-4578-b12a-767f0d606e2a",
+      "bank_ids": [
+        "keys"
+      ],
+      "name": "Jump",
+      "category": "Keys",
+      "tags": [
+        "brassy",
+        "stereo",
+        "analog"
+      ],
+      "notes": "Bright, wide analog brass with fast attack and punchy saws. Use the Cutoff, Punch, and Voice Spread macros to move between soft chords and bold stabs.\n",
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "037eadf2ef1042a846625e4b8a60e578d6147fdf42a944002671032100104b3c",
+            "bytes": 21092
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "d5e3a36c-33c6-46dc-9d77-ee15b551b55f",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Tape Days",
+      "category": "Pad",
+      "tags": [
+        "layered",
+        "performance"
+      ],
+      "notes": "Warm vintage tape pad with gentle drift and stereo movement. Hold open triads or fifths to let the modulation evolve.\n",
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 106
+          },
+          "object": {
+            "sha256": "1541afdd758dc300e0d95247e28e677fb8e89d85c51a20f428e1235535af7ecd",
+            "bytes": 591426
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "d7a549cc-c702-4c38-ab11-f401bd6cdf1f",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno Var 3",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "analog"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 118
+          },
+          "object": {
+            "sha256": "7f45d1a802dbdeb2f802de30c7d2ec61a37f160829907ca393e5192961e97c14",
+            "bytes": 20007
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "f1066f3a-abbb-4923-a9b5-ec0448986897",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Obie Cavern",
+      "category": "Pad",
+      "tags": [
+        "resonant",
+        "stereo",
+        "reverb"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 119
+          },
+          "object": {
+            "sha256": "35ba5002f1c1e284deebdc0f0bf13e88d52002af073bb0c6f7eb207fc241bd3d",
+            "bytes": 21793
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fd495e84-e413-4e06-a737-29af7441d262",
+      "bank_ids": [
+        "pads"
+      ],
+      "name": "Juno Var 2",
+      "category": "Pad",
+      "tags": [
+        "warm",
+        "stereo",
+        "analog"
+      ],
+      "withdrawn": false,
+      "revisions": [
+        {
+          "revision": 1,
+          "authors": [
+            {
+              "name": "Analog Dessert"
+            }
+          ],
+          "created_with": "1.2.0",
+          "requires": {
+            "min_app": "1.2.0",
+            "state_version": 118
+          },
+          "object": {
+            "sha256": "2053ba340fca8054fdab486caf30cab20268cab7e01ab3e868ef70e7ad034a11",
+            "bytes": 19493
+          },
+          "license": {
+            "id": "personal-no-resale",
+            "text": "Personal and commercial music production use permitted for the original recipient. You may use these presets in your recordings and performances, but you may not redistribute, repackage, or resell the preset files themselves."
+          }
+        }
+      ]
+    }
+  ]
+}
